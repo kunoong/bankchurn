@@ -1,27 +1,22 @@
-# 🏦 Bank Customer Churn Prediction & Retention Strategy
-> **통계적 가설 검정과 ML 파이프라인을 결합한 데이터 기반 고객 이탈 방지 프로젝트**
+# 🏦 Financial Customer Churn Prediction & Analytics Pipeline
+> **데이터 불균형 해결을 위한 SMOTE 기법 적용 및 비즈니스 리텐션 전략 도출**
 
-## 🌟 Project Overview
-* **목표**: 10,000명의 고객 데이터를 분석하여 이탈 확률을 예측하고, 실질적인 비즈니스 리텐션 전략 제언
-* **핵심 성과**: 
-    * 과학기술정보통신부 장관상(대상) 수상 팀의 데이터 모델링 역량 투영
-    * R 기반의 통계 분석 결과를 Python **End-to-End ML Pipeline**으로 고도화
-    * **Random Forest** 모델 최적화를 통해 **Accuracy 85.6%, AUC 0.8467** 달성
+## 📌 Project Architecture
+* **데이터 기반 의사결정**: 1만 건의 뱅킹 데이터를 활용하여 이탈 핵심 변수를 식별하고 예측 모델 구축
+* **End-to-End 파이프라인**: R을 통한 통계적 EDA 성과를 Python Scikit-learn 기반의 확장 가능한 ML 파이프라인으로 전환
+* **성능 지표**: Random Forest Classifier 최적화를 통해 **AUC 0.8467** 및 **Accuracy 85.6%** 달성
 
-## 🛠 Tech Stack
-* **Language**: Python (ML Engine), R (Statistical Analysis)
-* **Libraries**: Scikit-learn, Imbalanced-learn (SMOTE), Pandas, Matplotlib, Joblib
-* **Methodology**: Pipeline Architecture, SMOTE (Class Imbalance Handling), K-means Clustering
+## 🛠 Engineering Points
+* **Class Imbalance Handling**: 이탈 고객 비율(약 20%)이 낮은 데이터 특성을 고려하여 **SMOTE(Synthetic Minority Over-sampling Technique)** 기법 적용
+* **Feature Engineering**: Feature Importance 분석을 통해 **Age(나이)**, **Estimated Salary(추정 소득)** 등이 이탈 의사결정에 미치는 영향력 정량화
+* **Model Persistency**: 학습된 파이프라인을 `joblib`을 통해 직렬화(`bank_churn_model.pkl`)하여 API 서빙 환경 구축 대비
 
-## 📊 Key Insights & Analytics
-* **데이터 불균형 해결**: 전체 고객 중 약 20.4%인 이탈자 데이터를 **SMOTE** 기법으로 처리하여 모델 판별력(AUC) 최적화
-* **핵심 변수 도출**: Feature Importance 분석 결과, **나이(Age)**, **추정 연봉(Salary)**, **신용 점수(Score)**가 이탈의 3대 핵심 요인임을 확인
-* **세분화 전략**: K-means 군집 분석을 통해 이탈률 44.2%에 달하는 **'고자산 시니어(Silver Rich)'** 핵심 고위험군 식별
+## 📊 Business Insights (Prescriptive Analysis)
+* **High-Risk Segment**: K-means 군집 분석 결과, 이탈률 44.2%를 기록한 **'Silver Rich(고소득 시니어)'** 계층을 핵심 관리 대상으로 정의
+* **Action Plan**:
+    1. **VIP 시니어 케어**: 고소득 중장년층 대상의 은퇴 자산 관리 및 세무 상담 서비스 강화 제언
+    2. **금융 상품 최적화**: 보유 상품 수 증가에 따른 관리 복잡도가 이탈로 이어지는 패턴을 분석하여 'Simple Portfolio' 전략 제안
 
-## 🚀 Business Action Plan
-1. **Golden Age Care**: 고소득 시니어 전용 VIP 자산 관리 및 은퇴/상속 컨설팅 서비스 제언
-2. **Retention Marketing**: 고신용자 대상 선제적 금리 우대 및 한도 증액 프로모션 강화
-3. **Product Minimalism**: 보유 상품 수가 많을수록 이탈률이 높아지는 경향을 반영하여, AI 기반의 심플한 포트폴리오 제안 서비스 구현
-
----
-*본 프로젝트는 학부 과정 중 수행한 데이터 마이닝 분석 결과를 ML 엔지니어링 관점에서 재구현한 포트폴리오입니다.*
+## 💻 Environment
+* **Language**: Python 3.x, R
+* **Libraries**: Scikit-learn, Imbalanced-learn, Pandas, Seaborn
