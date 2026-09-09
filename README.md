@@ -1,22 +1,62 @@
-# 🏦 Financial Customer Churn Prediction & Analytics Pipeline
-> **데이터 불균형 해결을 위한 SMOTE 기법 적용 및 비즈니스 리텐션 전략 도출**
+# bankchurn
 
-## 📌 Project Architecture
-* **데이터 기반 의사결정**: 1만 건의 뱅킹 데이터를 활용하여 이탈 핵심 변수를 식별하고 예측 모델 구축
-* **End-to-End 파이프라인**: R을 통한 통계적 EDA 성과를 Python Scikit-learn 기반의 확장 가능한 ML 파이프라인으로 전환
-* **성능 지표**: Random Forest Classifier 최적화를 통해 **AUC 0.8467** 및 **Accuracy 85.6%** 달성
+은행 고객 이탈(churn) 예측 모델. 이탈 고객이 전체의 약 20% 뿐이라 SMOTE 로
+불균형을 보정한 RandomForest 파이프라인을 학습하고, 어떤 변수가 이탈을
+설명하는지 본다.
 
-## 🛠 Engineering Points
-* **Class Imbalance Handling**: 이탈 고객 비율(약 20%)이 낮은 데이터 특성을 고려하여 **SMOTE(Synthetic Minority Over-sampling Technique)** 기법 적용
-* **Feature Engineering**: Feature Importance 분석을 통해 **Age(나이)**, **Estimated Salary(추정 소득)** 등이 이탈 의사결정에 미치는 영향력 정량화
-* **Model Persistency**: 학습된 파이프라인을 `joblib`을 통해 직렬화(`bank_churn_model.pkl`)하여 API 서빙 환경 구축 대비
+## 요구 사항
 
-## 📊 Business Insights (Prescriptive Analysis)
-* **High-Risk Segment**: K-means 군집 분석 결과, 이탈률 44.2%를 기록한 **'Silver Rich(고소득 시니어)'** 계층을 핵심 관리 대상으로 정의
-* **Action Plan**:
-    1. **VIP 시니어 케어**: 고소득 중장년층 대상의 은퇴 자산 관리 및 세무 상담 서비스 강화 제언
-    2. **금융 상품 최적화**: 보유 상품 수 증가에 따른 관리 복잡도가 이탈로 이어지는 패턴을 분석하여 'Simple Portfolio' 전략 제안
+- Python 3.10 이상
+- `pip install -r requirements.txt`
 
-## 💻 Environment
-* **Language**: Python 3.x, R
-* **Libraries**: Scikit-learn, Imbalanced-learn, Pandas, Seaborn
+## 실행
+
+```bash
+pip install -r requirements.txt
+python train.py --data data/churn.csv --out artifacts/
+```
+
+끝나면 `artifacts/` 에 두 개가 생긴다.
+
+- `model.joblib` — 전처리부터 분류기까지 통째로 직렬화한 파이프라인
+- `feature_importance.png` — 변수 중요도 상위 10개
+
+## 데이터
+
+`data/churn.csv` (10,000행). 컬럼은 신용점수·국가·성별·나이·거래기간·잔액·
+보유상품수·카드보유·활성회원·추정소득이고, 라벨은 `Exited` 다.
+`RowNumber`, `CustomerId`, `Surname` 은 식별자라 학습에서 제외한다.
+
+## 결과
+
+7:3 층화 분할, `random_state=2025` 기준이다.
+
+| 지표 | 값 |
+|------|-----|
+| ROC-AUC | 0.8467 |
+| Accuracy | 0.856 |
+
+중요도 상위는 `Age`, `EstimatedSalary`, `Balance`, `NumOfProducts` 순이다.
+나이와 보유 상품 수가 이탈 설명력의 대부분을 차지한다.
+
+## 설계 메모
+
+- SMOTE 를 `imblearn.Pipeline` **안에** 넣었다. 파이프라인 밖에서 미리
+  오버샘플링하면 합성 샘플이 검증 데이터로 새서 성능이 부풀려진다.
+- 범주형은 `handle_unknown="ignore"` 로 인코딩한다. 서빙 때 학습에 없던
+  값이 들어와도 죽지 않게 하기 위함이다.
+- 학습 산출물(`artifacts/`)은 커밋하지 않는다. `train.py` 를 돌리면 다시 나온다.
+
+## 한계
+
+- 단일 분할 1회 평가라 성능 수치에 신뢰구간이 없다. 반복 교차검증으로
+  바꾸는 것이 다음 할 일이다.
+- 하이퍼파라미터를 탐색하지 않은 기본값(`n_estimators=100`)이다.
+
+## 구조
+
+```
+├── data/churn.csv   # 입력 데이터
+├── train.py         # 학습 + 평가 + 저장
+└── requirements.txt
+```
